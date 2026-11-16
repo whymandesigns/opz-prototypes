@@ -280,12 +280,13 @@ All five directory filters are multi-select in the product; all five are
 single-select here. That is the oldest departure in the file and the only one
 nobody chose — it was never a proposal, just what got built first.
 
-Two things come with it rather than after it. The tags read differently when a
+One thing comes with it rather than after it: the tags read differently when a
 filter holds several values — `Divisions: <names>`, and "<N> users selected"
-past five people or while names load (`ROB-VIEW-030`). And the
-clear-by-reselect gesture we added when the **All** row came out exists only
-because the selection is single; multi-select would retire it, which is the
-cleanest kind of backlog item — one that deletes code rather than adding it.
+past five people or while names load (`ROB-VIEW-030`).
+
+Clicking a selected option to clear it already matches — that is what unticking
+is in a multi-select — so the gesture survives the change rather than being
+replaced by it.
 
 ### Action-item comments: keep them or cut them
 
