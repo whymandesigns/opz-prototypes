@@ -188,8 +188,11 @@ three settings on it, pulls cloud recordings and gates who may watch them, and
 reads attendance. Provisioning, compliance and evidence — all after the fact,
 none of it in the meeting.
 
-**What the API offers that a RoB could use.** Each of these is a published
-endpoint or field, not a guess; what none of them is yet is a decision.
+**The full inventory is [research/zoom-capabilities.md](./research/zoom-capabilities.md)**
+— every capability found, marked for whether the product already uses it, so a
+gap is visible by subtraction. The shortlist below is the part worth arguing
+about. Each of these is a published endpoint or field, not a guess; what none
+of them is yet is a decision.
 
 | Capability | Where | What it would give a RoB | Gate |
 |---|---|---|---|
@@ -224,12 +227,17 @@ but separating those from "can you hear me" is the whole problem.
   `toptal.zoom.us` is never linked, so nothing here reaches it. Anything built
   on this list inherits that hole.
 
-**Not checked in this pass**, and worth knowing before committing: the plan tier
-Toptal is actually on, whether AI Companion summaries are enabled on the
-account, and the live in-meeting surfaces (Zoom Apps and the Meeting SDK), which
-are a different kind of integration from everything above — an app running
-inside the call rather than a server reading it afterwards. That is the obvious
-next question if any of this looks worth having.
+**The one shape of gap worth naming on its own:** nothing the product does
+happens *during* a meeting. It provisions the room beforehand and reads the
+evidence afterwards, and the hour in between is Zoom's alone. Zoom Apps and the
+Meeting SDK are the only way into it, and they are a different kind of
+integration from everything else here — an app running inside the call rather
+than a server reading it after. Whether that is worth entering at all is the
+first question, not the last.
+
+**Not checked**, and worth knowing before committing: the plan tier Toptal is
+on and whether AI Companion summaries are enabled — several of these are Pro+
+or Business+.
 
 ### Pre-reads
 
