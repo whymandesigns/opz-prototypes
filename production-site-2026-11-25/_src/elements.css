@@ -1,0 +1,299 @@
+/* === production-site elements ===
+ * Elements the product has and the kit does not. Each one is built here, on the
+ * kit's tokens, so the reference can match the product; elements/index.html
+ * shows them all as candidates for components.css. The prefix is ps-.
+ * No @media in here: where a layout changes on a phone, the page's data-view
+ * blocks do it. */
+
+/* Bar chart: counts per status on the dashboard */
+.ps-bars { display: flex; align-items: flex-end; gap: var(--spacing-3); height: 168px; overflow-x: auto; }
+.ps-bar { flex: 1 0 72px; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--spacing-2); }
+.ps-bar-col { width: 100%; max-width: 48px; min-height: 24px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--spacing-1); border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--color-border-strong); color: var(--color-text); font-weight: 600; }
+.ps-bar.is-accent .ps-bar-col { background: var(--color-accent); color: var(--color-text-inverse); }
+.ps-bar.is-success .ps-bar-col { background: var(--color-success); color: var(--color-text-inverse); }
+.ps-bar.is-empty .ps-bar-col { background: none; }
+.ps-bar-label { min-height: 2.8em; max-width: 100%; text-align: center; color: var(--color-text-muted); }
+
+/* Health bar: one track split into on track, at risk, off track, not active */
+.ps-health { display: flex; height: 8px; border-radius: var(--radius-full); overflow: hidden; background: var(--color-surface-sunken); }
+.ps-health > span { height: 100%; }
+.ps-health > .is-success { background: var(--color-success); }
+.ps-health > .is-warning { background: var(--color-warning); }
+.ps-health > .is-danger { background: var(--color-danger); }
+
+/* Month calendar */
+.ps-cal-scroll { overflow-x: auto; }
+.ps-cal { display: grid; grid-template-columns: repeat(5, minmax(168px, 1fr)); min-width: 840px; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+.ps-cal-head { padding: var(--spacing-2); text-align: center; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); background: var(--color-surface-muted); border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+.ps-cal-day { min-height: 136px; padding: var(--spacing-2); display: flex; flex-direction: column; gap: var(--spacing-1); border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); min-width: 0; }
+.ps-cal-num { align-self: flex-end; min-width: 20px; padding: 0 var(--spacing-1); text-align: center; color: var(--color-text-muted); }
+.ps-cal-day.is-today .ps-cal-num { border-radius: var(--radius-full); background: var(--color-accent); color: var(--color-text-inverse); }
+.ps-cal-event { display: block; min-width: 0; padding: var(--spacing-1) var(--spacing-2); border-left: 2px solid var(--color-border-strong); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: inherit; text-decoration: none; }
+.ps-cal-event:hover { background: var(--color-surface-muted); }
+.ps-cal-event.is-mine { border-left-color: var(--color-accent); }
+.ps-cal-event-title, .ps-cal-event-meta { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-cal-event-meta { color: var(--color-text-muted); }
+.ps-cal-more { padding-left: var(--spacing-2); color: var(--color-text-muted); text-decoration: none; }
+.ps-cal-day.is-past .ps-cal-event-title { color: var(--color-text-muted); }
+.ps-cal-head { background: var(--color-surface); }
+
+/* Week grid: hours down, weekdays across */
+.ps-week { display: grid; grid-template-columns: 72px repeat(5, minmax(150px, 1fr)); min-width: 840px; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+.ps-week-head { padding: var(--spacing-2); text-align: center; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); background: var(--color-surface-muted); border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+.ps-week-time { padding: var(--spacing-1) var(--spacing-2); text-align: right; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+.ps-week-slot { min-height: 48px; padding: 2px; border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); min-width: 0; }
+
+/* Mini month: the time-off calendar on a profile */
+.ps-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.ps-month-dow, .ps-month-day { padding: var(--spacing-2) 0; text-align: center; }
+.ps-month-dow { color: var(--color-text-muted); text-transform: uppercase; }
+.ps-month-day.is-outside { color: var(--color-text-subtle); }
+.ps-month-day.is-off { background: var(--color-warning-subtle); border-radius: var(--radius-sm); }
+.ps-month-day.is-today { box-shadow: inset 0 0 0 1px var(--color-accent); border-radius: var(--radius-sm); }
+
+/* Out-of-office grid: one row per person, one column per day */
+.ps-ooo { display: grid; min-width: 760px; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+.ps-ooo-head, .ps-ooo-cell, .ps-ooo-name { border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+.ps-ooo-head { padding: var(--spacing-1) 0; text-align: center; color: var(--color-text-muted); background: var(--color-surface-muted); }
+.ps-ooo-head.is-weekend, .ps-ooo-cell.is-weekend { background: var(--color-surface-sunken); }
+.ps-ooo-name { padding: var(--spacing-2) var(--spacing-3); }
+.ps-ooo-cell.is-off { background: var(--color-warning); }
+
+/* Pagination */
+.ps-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1); margin-top: var(--spacing-4); }
+.ps-page { min-width: 28px; height: 28px; padding: 0 var(--spacing-2); display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer; }
+.ps-page:hover { background: var(--color-surface-muted); }
+.ps-page.is-current { background: var(--color-text); border-color: var(--color-text); color: var(--color-text-inverse); }
+.ps-page:disabled { color: var(--color-text-subtle); cursor: default; }
+.ps-page-gap { padding: 0 var(--spacing-1); color: var(--color-text-muted); }
+
+/* Empty state */
+.ps-empty { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); padding: var(--spacing-12) var(--spacing-4); text-align: center; }
+.ps-empty-art { width: 72px; height: 72px; display: grid; place-items: center; margin-bottom: var(--spacing-2); border: 1px solid var(--color-accent); border-radius: var(--radius-full); background: var(--color-accent-subtle); color: var(--color-accent); font-size: 32px; }
+
+/* Anchor nav: the list of sections beside a long page */
+.ps-anchors { position: sticky; top: var(--spacing-6); flex: 0 0 200px; display: flex; flex-direction: column; gap: var(--spacing-1); }
+.ps-anchor { display: flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-sm); color: var(--color-text-muted); font-weight: 600; text-decoration: none; }
+.ps-anchor:hover, .ps-anchor.is-active { background: var(--color-surface-muted); color: var(--color-text); }
+
+/* Popover panel: filters that drop from a toolbar button */
+.ps-popover-anchor { position: relative; height: 0; }
+.ps-popover { position: absolute; top: calc(-1 * var(--spacing-2)); left: 0; z-index: 20; width: 760px; max-width: 100%; padding: var(--spacing-6); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-2); }
+
+/* Reporting tree: who reports to whom, as a node-and-line tree */
+.ps-tree, .ps-tree ul { list-style: none; margin: 0; padding: 0; }
+.ps-tree ul { margin-left: var(--spacing-3); padding-left: var(--spacing-10); border-left: 1px solid var(--color-border-strong); }
+.ps-tree li { padding: var(--spacing-2) 0; }
+.ps-tree-node { position: relative; display: inline-flex; align-items: center; gap: var(--spacing-3); color: inherit; text-decoration: none; }
+.ps-tree ul .ps-tree-node::before { content: ""; position: absolute; right: 100%; top: 50%; width: var(--spacing-10); border-top: 1px solid var(--color-border-strong); }
+.ps-tree-dot { flex: none; width: 12px; height: 12px; border: 2px solid var(--color-accent); border-radius: var(--radius-full); background: var(--color-surface); }
+.ps-tree-node.is-current .ps-tree-dot { background: var(--color-accent); }
+.ps-tree-node.is-current .ps-tree-name { color: var(--color-text-link); }
+.ps-tree-name, .ps-tree-role { display: block; }
+.ps-tree-role { color: var(--color-text-muted); }
+
+/* Map panel: where people are. A placeholder field with pins, not a real map */
+.ps-map { position: relative; min-height: 420px; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background-color: var(--color-surface-muted); background-image: radial-gradient(var(--color-border-strong) 1px, transparent 1px); background-size: 24px 24px; }
+.ps-map.is-small { min-height: 140px; }
+.ps-map-pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--color-surface); border-radius: var(--radius-full); background: var(--color-accent); }
+.ps-map-count { position: absolute; left: var(--spacing-3); bottom: var(--spacing-3); padding: var(--spacing-1) var(--spacing-2); border-radius: var(--radius-sm); background: var(--color-surface); }
+
+/* OKR card: an objective with its key results */
+.ps-okr { border: 1px solid var(--color-border); border-left: 3px solid var(--color-accent); border-radius: var(--radius-sm); background: var(--color-surface); }
+.ps-okr-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); padding: var(--spacing-3) var(--spacing-4); }
+.ps-okr-kr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4); padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-8); border-top: 1px solid var(--color-border); }
+.ps-okr-pct { min-width: 40px; text-align: right; font-weight: 600; }
+
+/* Business line switcher in the top bar */
+.ps-bizline { display: inline-flex; align-items: center; gap: var(--spacing-2); height: 32px; margin-left: var(--spacing-3); padding: 0 var(--spacing-3); border: 0; border-left: 1px solid var(--color-text-inverse); background: none; color: var(--color-text-inverse); font: inherit; cursor: pointer; }
+
+/* Tree rows in a work list: child rows sit under a parent and fold away */
+.ps-row-child > td:first-child { padding-left: var(--spacing-10); box-shadow: inset 3px 0 0 var(--color-border-strong); }
+
+/* Striped table: every second row of a work list is tinted */
+.ps-striped tbody tr:nth-child(even) > td { background: var(--color-surface-muted); }
+
+/* Avatar mark: a small sign on the corner of an avatar */
+.ps-avatar-wrap { position: relative; display: inline-flex; flex: none; }
+.ps-avatar-mark { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; display: grid; place-items: center; border: 2px solid var(--color-surface); border-radius: var(--radius-full); color: var(--color-text-inverse); font-size: 10px; font-weight: 600; line-height: 1; }
+.ps-avatar-mark.is-yes { background: var(--color-success); }
+.ps-avatar-mark.is-no { background: var(--color-danger); }
+.ps-avatar-mark.is-talent { border-radius: var(--radius-sm); background: var(--color-accent); }
+.ps-month-day.is-weekend { background: var(--color-surface-muted); border-radius: var(--radius-sm); }
+
+/* Striped list: the same tint for stacked rows that are not a table */
+.ps-striped-list > * { border: 0; border-radius: 0; }
+.ps-wtree-list > [hidden] { display: none; }
+.ps-striped-list:not(.ps-wtree-list) > :nth-child(even), .ps-wtree-list > .is-alt { background: var(--color-surface-muted); }
+/* A person's name in a list is set a step heavier, as the product does. */
+.table .cell-user-name { font-weight: var(--font-weight-semibold); }
+
+/* Timeline: cards down a rail, as in a work history */
+.ps-timeline { position: relative; display: flex; flex-direction: column; gap: var(--spacing-3); padding-left: var(--spacing-8); }
+.ps-timeline::before { content: ""; position: absolute; left: 9px; top: var(--spacing-4); bottom: var(--spacing-4); width: 2px; background: var(--color-accent); }
+.ps-timeline-item { position: relative; display: flex; justify-content: space-between; gap: var(--spacing-4); padding: var(--spacing-3) var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
+.ps-timeline-item::before { content: ""; position: absolute; left: calc(-1 * var(--spacing-8) + 4px); top: var(--spacing-4); width: 12px; height: 12px; border-radius: var(--radius-full); background: var(--color-accent); }
+.ps-timeline-item.is-current { border-color: var(--color-accent); }
+
+/* Action item: a grey box with who it is for, its state, and the text struck
+   through once done. */
+.ps-action { padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-sm); background: var(--color-bg); }
+.ps-action-status { display: inline-flex; align-items: center; gap: var(--spacing-2); font: var(--type-body-xs-semibold); color: var(--color-text); }
+.ps-action-dot { width: var(--spacing-2); height: var(--spacing-2); border-radius: 50%; background: var(--color-border-strong); }
+.ps-action.is-done .ps-action-dot { background: var(--color-success); }
+.ps-action-text { margin: var(--spacing-2) 0 0; font: var(--type-body-sm); color: var(--color-text); }
+.ps-action.is-done .ps-action-text { text-decoration: line-through; color: var(--color-text-muted); }
+
+/* A switch that fills its row, as the product does on a phone. */
+.ps-seg-fill .segmented { display: flex; width: 100%; }
+.ps-seg-fill .segmented-item { flex: 1 1 0; justify-content: center; }
+
+/* Small month: the phone calendar. Seven days across, today filled, a dot
+   under a day that has meetings. */
+.ps-minical { display: block; }
+.ps-minical-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-3); }
+.ps-minical-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: var(--spacing-1); justify-items: center; }
+.ps-minical-head { padding: var(--spacing-2) 0; font: var(--type-body-xs); text-transform: uppercase; color: var(--color-text-muted); }
+.ps-minical-day { position: relative; width: var(--spacing-10); height: var(--spacing-10); display: flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-sm); background: none; font: var(--type-body-sm); color: var(--color-text); cursor: pointer; }
+.ps-minical-day.is-out { color: var(--color-text-subtle); cursor: default; }
+.ps-minical-day.is-today { background: var(--color-accent); color: var(--color-text-inverse); }
+.ps-minical-day.has-events::after { content: ""; position: absolute; bottom: var(--spacing-1); width: var(--spacing-1); height: var(--spacing-1); border-radius: 50%; background: currentColor; }
+
+/* Agenda: the day's meetings under the small month. */
+.ps-agenda { display: flex; flex-direction: column; gap: var(--spacing-3); margin-top: var(--spacing-6); }
+.ps-agenda-item { display: grid; grid-template-columns: 88px 1fr; gap: var(--spacing-3); padding-left: var(--spacing-2); border-left: 2px solid var(--color-accent); font: var(--type-body-sm); color: var(--color-text); text-decoration: none; }
+.ps-agenda-item.is-past { color: var(--color-text-muted); }
+.ps-agenda-item.is-declined { border-left-color: var(--color-danger); }
+.ps-agenda-item.is-maybe { border-left-color: var(--color-warning); }
+.ps-agenda-now { position: relative; height: 0; border-top: 2px solid var(--color-warning); }
+.ps-agenda-now::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--spacing-1) - 1px); width: var(--spacing-2); height: var(--spacing-2); border-radius: 50%; background: var(--color-warning); }
+
+/* Open on staging: our own link, floating over the screen, not part of it. */
+.ps-staging { position: fixed; right: calc(4 * var(--spacing-6)); bottom: var(--spacing-6); z-index: var(--z-snackbar); box-shadow: var(--shadow-2); text-decoration: none; }
+
+/* Status dot: the coloured dot inside a grey tag (health). */
+.ps-dot { width: var(--spacing-2); height: var(--spacing-2); margin-right: var(--spacing-1); border-radius: 50%; background: var(--color-border-strong); flex-shrink: 0; display: inline-block; }
+.ps-dot.is-positive { background: var(--color-success); }
+.ps-dot.is-warning { background: var(--color-warning); }
+.ps-dot.is-negative { background: var(--color-danger); }
+
+/* Split card: two halves with a rule between them. */
+.ps-split { display: flex; flex-wrap: wrap; gap: var(--spacing-6) var(--spacing-8); }
+.ps-split-next { padding-left: var(--spacing-8); border-left: 1px solid var(--color-border); }
+
+/* Tree table: rows open a second and a third layer; the name column stays
+   put while the rest scrolls sideways; stripes follow the rows that are open. */
+.ps-wtree-sticky th:first-child, .ps-wtree-sticky td:first-child { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--color-border); }
+.ps-wtree-sticky thead th:first-child { z-index: 2; }
+.ps-wtree tbody td { background: var(--color-surface); vertical-align: middle; }
+.ps-wtree tbody tr.is-alt > td { background: var(--color-surface-muted); }
+.ps-wtree-sticky td { overflow: hidden; }
+.ps-wtree .cell-user-name { font-weight: var(--font-weight-semibold); }
+.ps-wtree .cell-user-meta { min-width: 0; }
+.ps-wtree .cell-user-name, .ps-wtree .cell-user-role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-wtree s { color: var(--color-text-muted); }
+.ps-wtree-name { display: flex; align-items: flex-start; gap: var(--spacing-1); min-width: 0; }
+.ps-wtree-name[data-level="1"] { margin-left: var(--spacing-2); padding-left: var(--spacing-2); box-shadow: inset 3px 0 0 var(--color-border-strong); }
+.ps-wtree-name[data-level="2"] { margin-left: var(--spacing-6); padding-left: var(--spacing-2); box-shadow: inset 3px 0 0 var(--color-border-strong); }
+.ps-wtree-title { font: var(--type-body-sm); font-weight: var(--font-weight-semibold); color: var(--color-text); text-decoration: none; }
+.ps-wtree-name .row-toggle svg { transition: transform var(--duration-fast) var(--ease); }
+.ps-wtree-name .row-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Roadmap marker: the button that opens a roadmap, with a dot for its health. */
+.ps-roadmap { position: relative; }
+.ps-roadmap::after { content: ""; position: absolute; top: 0; right: 0; width: var(--spacing-2); height: var(--spacing-2); border-radius: 50%; background: var(--color-border-strong); }
+.ps-roadmap.is-positive::after { background: var(--color-success); }
+.ps-roadmap.is-warning::after { background: var(--color-warning); }
+.ps-roadmap.is-negative::after { background: var(--color-danger); }
+.ps-dot.is-light, .ps-roadmap.is-light::after { background: var(--color-text-subtle); }
+.ps-wtree-row > td { height: calc(2 * var(--spacing-10)); }
+.ps-split .ps-health { margin-top: auto; }
+
+/* Reporting chain: managers left to right, then the column of people beside
+   the person, who is marked. */
+.ps-chain { display: flex; align-items: center; overflow-x: auto; padding: var(--spacing-4) 0; }
+.ps-chain-node, .ps-chain-item { flex: none; width: 264px; }
+.ps-chain-link { flex: none; width: var(--spacing-12); border-top: 1px solid var(--color-border-strong); }
+.ps-chain-col { display: flex; flex-direction: column; gap: var(--spacing-3); padding-left: var(--spacing-6); }
+.ps-chain-item { position: relative; }
+.ps-chain-item::before { content: ""; position: absolute; right: 100%; top: 50%; width: var(--spacing-6); border-top: 1px solid var(--color-border-strong); }
+.ps-chain-item::after { content: ""; position: absolute; left: calc(-1 * var(--spacing-6)); top: calc(-1 * var(--spacing-3)); bottom: 0; border-left: 1px solid var(--color-border-strong); }
+.ps-chain-item:first-child::after { top: 50%; }
+.ps-chain-item:last-child::after { bottom: 50%; }
+.ps-chain-item.is-current .org-node { border-color: var(--color-accent); background: var(--color-accent-subtle); }
+.ps-staging.is-raised { bottom: calc(var(--spacing-6) + var(--spacing-12) + var(--spacing-4)); }
+
+/* Link row: a row that is one link, with a chevron at the end. */
+.ps-linkrow { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4); padding: var(--spacing-3) 0; border-bottom: 1px solid var(--color-border); color: var(--color-text); text-decoration: none; }
+.ps-linkrow:hover { background: var(--color-surface-muted); }
+
+/* Agenda row in a meeting: number, item, how often, who brings it. */
+.ps-agenda-row { display: grid; grid-template-columns: var(--spacing-6) 1fr auto auto; align-items: center; gap: var(--spacing-3); padding: var(--spacing-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.ps-agenda-row + .ps-agenda-row { margin-top: var(--spacing-2); }
+
+/* Compact tree table: one line per row. */
+.ps-wtree-compact .ps-wtree-row > td { height: var(--spacing-10); padding-top: var(--spacing-2); padding-bottom: var(--spacing-2); }
+.ps-wtree-compact .ps-wtree-name { align-items: center; }
+
+/* Sheet table: the spreadsheet view. Numbered rows, ruled cells, every layer open. */
+.ps-sheet { border-collapse: collapse; }
+.ps-sheet th, .ps-sheet td { border: 1px solid var(--color-border); padding: var(--spacing-2) var(--spacing-3); white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+.ps-sheet thead th { background: var(--color-surface-muted); }
+.ps-sheet td:first-child, .ps-sheet td:nth-child(2) { text-align: center; }
+.ps-sheet .row-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.ps-sheet .row-toggle[aria-expanded="true"] svg { transform: none; }
+.ps-sheet tr[hidden] { display: none; }
+
+/* Blue action button: where the product's main action is blue, not green. */
+.btn.ps-btn-accent { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-text-inverse); }
+.btn.ps-btn-accent:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn.ps-btn-accent:disabled { opacity: 0.5; }
+
+/* Product density (.ps-density is only its name on the elements page): the
+   product's tighter spacing, applied over the kit's classes on every screen. */
+.ps-density { display: block; }
+.page-head { margin-bottom: var(--spacing-6); }
+.page-head:has(+ .tabs) { margin-bottom: var(--spacing-3); padding-bottom: 0; border-bottom: 0; }
+.table-scroll:has(> .ps-striped), .table-scroll:has(> .ps-wtree), .table-scroll:has(> .ps-sheet) { border: 0; border-radius: 0; }
+.table.ps-striped td, .table.ps-wtree td { padding-top: var(--spacing-2); padding-bottom: var(--spacing-2); }
+.table.ps-striped th, .table.ps-wtree th { height: var(--spacing-10); padding-top: var(--spacing-2); padding-bottom: var(--spacing-2); }
+.table .cell-user > .avatar, .table .cell-user .ps-avatar-wrap > .avatar { width: var(--spacing-10); height: var(--spacing-10); }
+[data-show-in][hidden], [data-hide-in][hidden] { display: none; }
+
+/* RACI letter: the role a person has, as a small round letter. */
+.ps-raci { display: inline-grid; place-items: center; width: var(--spacing-6); height: var(--spacing-6); border-radius: 50%; font: var(--type-body-xs-semibold); background: var(--color-surface-muted); color: var(--color-text-muted); }
+.ps-raci.is-r { background: var(--color-success-subtle); color: var(--color-success); }
+.ps-raci.is-a { background: var(--color-danger-subtle); color: var(--color-danger); }
+.ps-raci.is-c { background: var(--color-warning-subtle); color: var(--color-warning); }
+.ps-raci.is-i { background: var(--color-accent-subtle); color: var(--color-accent); }
+/* A person card's first line: short name and role together, cut with an ellipsis. */
+.ps-node-line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Prototype: what can be clicked through to another screen shows it. */
+.table .cell-user, .org-node, .ps-tree-node { cursor: pointer; }
+a.ps-wtree-title:hover { color: var(--color-text-link); }
+
+/* Audit control: ours, not the product's. Shows what on a screen is not a
+   library component as it ships. */
+.ps-audit-toggle { position: fixed; right: calc(4 * var(--spacing-6) + 150px); bottom: var(--spacing-6); z-index: var(--z-snackbar); box-shadow: var(--shadow-2); }
+.ps-audit-toggle[aria-pressed="true"] { border-color: var(--color-danger); }
+.ps-audit-dot { width: var(--spacing-2); height: var(--spacing-2); border-radius: 50%; background: var(--color-danger); flex-shrink: 0; display: inline-block; }
+.ps-audit-panel { position: fixed; right: var(--spacing-6); bottom: calc(var(--spacing-6) + var(--spacing-12)); z-index: var(--z-snackbar); width: 300px; max-height: 60vh; overflow: auto; padding: var(--spacing-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); box-shadow: var(--shadow-3); }
+.ps-audit-row { display: flex; align-items: center; gap: var(--spacing-2); width: 100%; padding: var(--spacing-1) 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--color-text); }
+.ps-audit-row > :nth-child(2) { flex: 1; }
+.ps-audit-row:hover { background: var(--color-surface-muted); }
+.ps-audit-layer { position: fixed; inset: 0; z-index: var(--z-tooltip); pointer-events: none; }
+.ps-audit-mark { position: fixed; width: 10px; height: 10px; border-radius: 50%; background: var(--color-danger); box-shadow: 0 0 0 2px var(--color-surface); pointer-events: auto; }
+.ps-audit-panel[hidden], .ps-audit-layer[hidden] { display: none; }
+
+/* Wordmark: the product's name in the top bar, set in type. Stands in for the product's logo. */
+.ps-wordmark { font: var(--type-h2); color: var(--color-text-inverse); letter-spacing: -0.01em; font-weight: var(--font-weight-regular); }
+.ps-wordmark-top { font-weight: var(--font-weight-semibold); }
+
+/* Staging palette (.ps-palette is only its name on the elements page): the four
+   values where the product differs from the kit. */
+.ps-palette { display: block; }
+:root { --color-text: rgb(0, 0, 0); --color-text-muted: rgb(69, 80, 101); }
+.segmented-item.is-active { background: rgb(69, 80, 101); border-color: rgb(69, 80, 101); }
+.btn-secondary, .input-select-trigger, .input { border-color: rgb(216, 217, 220); }
+.btn { font-weight: var(--font-weight-semibold); }

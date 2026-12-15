@@ -329,7 +329,10 @@ switcher).
 **When** — TO FILL
 **Why it works this way** — TO FILL
 
-**Prototypes** — none yet. The closest is `initiatives/v3-breadcrumb`, which adds
+**Prototypes** — `time-off` (the member profile's Time Off tab,
+`TOFF-PROF-001`–`004`, extended with self-service: request, status and history
+on your own profile, plus approvals for someone with direct reports; today
+these exist only in the Slack bot, `TOFF-SLACK-001`, `TOFF-LIFE-002`). Also close: `initiatives/v3-breadcrumb`, which adds
 People to the initiative view, and `performance-reviews` (below), which is about
 people but sits under its own nav item.
 
@@ -367,6 +370,24 @@ everyone, for giving an assessment.
 **When** — per review cycle.
 
 **Prototypes** — `performance-reviews` (has a full `PLAN.md` — **read it first**).
+
+### Notifications
+
+**What it is** — a bell in the top bar, next to the avatar, with a dot while
+something is unread. It opens a panel of what needs a decision and what is new,
+and links to the full list. It is not a sidenav item.
+
+**What the product does today** — almost every notification is a Slack message;
+e-mail and in-app are reserved channels with no adapter (`PLAT-NOTIF-011`), and
+people have no notification preferences (`PLAT-NOTIF-012`). Someone without a
+linked Slack account gets nothing (`PLAT-NOTIF-003`). So the centre itself, and
+its settings, are a proposal; the *types* in it are real, each row citing the
+rule it comes from (`ROB-NOTIF-*`, `ROB-ACTION-058`, `INIT-NOTIF-*`,
+`OKR-SIGN-*`, `FDBK-NOTIF-*`, `PERF-ASMT-*`, `TOFF-LIFE-*`, `PEOP-*`).
+
+**Who uses it** — everyone. **When** — whenever the dot is on.
+
+**Prototypes** — `notifications`.
 
 ### Integrations and Admin Settings
 
